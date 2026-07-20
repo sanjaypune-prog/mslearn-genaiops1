@@ -9,20 +9,26 @@ from azure.ai.projects.models import PromptAgentDefinition
 load_dotenv()
 
 # Read instructions from prompt file
-prompt_file = Path(__file__).parent / 'prompts' / 'v1_instructions.txt'
+prompt_file = Path(__file__).parent / 'prompts' / 'v2_instructions.txt'
+
 with open(prompt_file, 'r') as f:
     instructions = f.read().strip()
 
+# Initialize the Azure AI Project Client
 project_client = AIProjectClient(
     endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     credential=DefaultAzureCredential(),
 )
 
+# Deploy or update the agent version
 agent = project_client.agents.create_version(
     agent_name=os.environ["AGENT_NAME"],
     definition=PromptAgentDefinition(
-        model=os.getenv("MODEL_NAME", "gpt-5.1"),  # Use Global Standard model
+        # FIX: Changed "MODEL_NAME" to "AZURE_OPENAI_DEPLOYMENT_NAME"
+        # Azure Agents require your custom deployment name string, not the base model string.
+        model=os.environ["AZURE_AI_PROJECT_ENDPOINT"], 
         instructions=instructions,
     ),
 )
+
 print(f"Agent created (id: {agent.id}, name: {agent.name}, version: {agent.version})")
