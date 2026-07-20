@@ -26,7 +26,7 @@ agent = project_client.agents.create_version(
     definition=PromptAgentDefinition(
         # FIX: Changed "MODEL_NAME" to "AZURE_OPENAI_DEPLOYMENT_NAME"
         # Azure Agents require your custom deployment name string, not the base model string.
-        model=os.environ["AZURE_AI_PROJECT_ENDPOINT"], 
+        model=os.environ["AZURE_OPENAI_DEPLOYMENT_NAME"], 
         instructions=instructions,
     ),
 )
